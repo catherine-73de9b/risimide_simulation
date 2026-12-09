@@ -23,23 +23,18 @@ void fw_main(void)
 
     unsigned int gpio;
 
-    /* Configure GPIO */
     WRITE_REGISTER(DIR_REG, 0x07);
 
-    /* Enable motor, direction HOME */
     WRITE_REGISTER(OUTPUT_REG, 0x01);
     delay_us(20);
 
-    /* Measure initial height by moving to HOME */
     gpio = READ_REGISTER(INPUT_REG);
 
     while (!(gpio & 0x08) && steps < MAX_STEPS)
     {
-        /* STEP HIGH */
         WRITE_REGISTER(OUTPUT_REG, 0x05);
         delay_us(20);
 
-        /* STEP LOW */
         WRITE_REGISTER(OUTPUT_REG, 0x01);
         delay_us(200);
 
@@ -47,7 +42,6 @@ void fw_main(void)
         gpio = READ_REGISTER(INPUT_REG);
     }
 
-    /* Check HOME sensor */
     if (!(gpio & 0x08))
     {
         printf("<t:e> <m:fw> ERROR: HOME limit not reached!\n");
